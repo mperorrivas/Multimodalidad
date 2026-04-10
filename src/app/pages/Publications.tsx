@@ -1,36 +1,8 @@
 import { ContentSection } from '../components/ContentSection';
-import { MediaPlaceholder } from '../components/MediaPlaceholder';
+import { MediaTextSection } from '../components/MediaTextSection';
 import { motion } from 'motion/react';
-import { ExternalLink, FileText } from 'lucide-react';
 
 export function Publications() {
-  const publications = [
-    {
-      title: 'Advanced Methods in Computational Analysis',
-      journal: 'Journal of Academic Research',
-      year: '2026',
-      authors: 'Author A., Author B., Author C.',
-    },
-    {
-      title: 'Theoretical Framework for Interdisciplinary Studies',
-      journal: 'International Review of Scholarship',
-      year: '2025',
-      authors: 'Author A., Author D.',
-    },
-    {
-      title: 'Empirical Investigations in Modern Academia',
-      journal: 'Quarterly Journal of Research',
-      year: '2025',
-      authors: 'Author B., Author C., Author E.',
-    },
-    {
-      title: 'Innovation and Practice: A Comprehensive Survey',
-      journal: 'Academic Press',
-      year: '2024',
-      authors: 'Author A., Author C.',
-    },
-  ];
-
   return (
     <div className="pt-16">
       <div className="bg-gradient-to-br from-[#2b81e3] to-[#1d5fb8] text-white py-20">
@@ -41,94 +13,51 @@ export function Publications() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <h1 className="text-4xl sm:text-5xl font-bold mb-6">Publications</h1>
+            <h1 className="text-4xl sm:text-5xl font-bold mb-6">Relationship between pedagogy and multimodality</h1>
             <p className="text-xl text-white/90 leading-relaxed">
-              Peer-reviewed articles, conference papers, and scholarly contributions advancing
-              academic discourse.
+             Discover how integrating multimodal approaches can transform educational 
+             practices in meaningful ways.
             </p>
           </motion.div>
         </div>
       </div>
 
       <ContentSection>
-        <div className="prose prose-lg max-w-none mb-12">
-          <p className="text-gray-600 leading-relaxed">
-            Our work has been published in leading academic journals and presented at major
-            international conferences. Each publication represents rigorous peer review and
-            contributes to the advancement of knowledge in our field.
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          {publications.map((pub, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="p-6 bg-white rounded-lg border border-gray-200 hover:border-[#2b81e3] hover:shadow-md transition-all duration-300"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-black mb-2">{pub.title}</h3>
-                  <p className="text-sm text-gray-600 mb-1">{pub.authors}</p>
-                  <p className="text-sm text-gray-500 italic">
-                    {pub.journal}, {pub.year}
-                  </p>
-                </div>
-                <button className="ml-4 p-2 text-[#2b81e3] hover:bg-blue-50 rounded-lg transition-colors">
-                  <ExternalLink size={20} />
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </ContentSection>
-
-      <ContentSection background="gray">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-3xl font-bold text-black mb-6">Featured Publication</h2>
-            <MediaPlaceholder
-              type="image"
-              aspectRatio="square"
-              caption="Cover image of featured publication"
+        <MediaTextSection
+          media={
+            <iframe
+              width="100%"
+              height="400"
+              src="https://www.youtube.com/embed/UyrYxJlrQ4c"
+              title="Publications"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="rounded-lg"
             />
-          </div>
-
-          <div>
-            <div className="bg-white p-8 rounded-lg border border-gray-200">
-              <div className="flex items-center space-x-3 mb-6">
-                <FileText className="w-8 h-8 text-[#2b81e3]" />
-                <h3 className="text-2xl font-bold text-black">Latest Work</h3>
-              </div>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Our most recent publication explores innovative methodologies and presents
-                groundbreaking findings that challenge conventional understanding. This work has
-                been well-received by the academic community and opens new avenues for future
-                research.
-              </p>
-              <button className="inline-flex items-center px-6 py-3 bg-[#2b81e3] text-white font-medium rounded-lg hover:bg-[#2470cc] transition-colors">
-                Read Full Paper
-                <ExternalLink className="ml-2 w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
+          }
+          title="Multiliteracies framework and teaching"
+          description="If you want to pride yourself on teaching your students to communicate, you need to understand that communication is multimodal. The multiliteracies framework (Cope & Kalantzis, 2000) provides a way to understand how different modes work together to create meaning. It also helps us think about how to design learning experiences that take advantage of the affordances of different modes. For example, we can use images to show details that words cannot convey, or we can use gestures to complement or modify the meaning of spoken words. By understanding multimodality and the multiliteracies framework, we can become better teachers and help our students become better communicators."
+        />
       </ContentSection>
 
       <ContentSection>
-        <iframe
-          width="100%"
-          height="400"
-          src="https://www.youtube.com/embed/UyrYxJlrQ4c"
-          title="Publications"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="rounded-lg"
-        />
+        <div className="flex flex-col items-center">
+          <div className="prose prose-lg max-w-2xl w-full space-y-6">
+            <h3 className="text-2xl font-bold text-black mb-4">Language teaching should not be only about language.</h3>
+            
+            <p className="text-gray-600 leading-relaxed text-justify">
+In EFL, multimodality is relevant because it shifts the focus from “teaching only linguistic structures” to understanding communication as a social practice. This does not mean abandoning language, but rather recognizing that learning is supported by multiple modes and that, in real classrooms, meaning is constructed through the body, objects, space, and technologies. For this reason, multimodal pedagogies propose curricula, teaching, and assessment that pay attention to modes and their affordances: what each mode can best do to represent knowledge, guide attention, sustain participation, and support memory.            </p>
+
+            <p className="text-gray-600 leading-relaxed text-justify">
+              An additional reason for its relevance in EFL is that multimodal pedagogies can broaden participation and recognition, as they offer more than one way to express ideas (not only writing or speaking “perfectly”). Moreover, when combined with a critical perspective, they invite reflection on access, power, inequality, and social justice in the classroom: who has a voice, which modes are legitimized, which identities become visible, and which are left out. In short, multimodality in EFL is not simply “using videos” or “making posters”; it is about designing meaning-making experiences where modes are chosen for their pedagogical function, cultural value, and potential to include more learners.
+            </p>
+
+            <p className="text-gray-600 leading-relaxed text-justify">
+              In practical learning terms, this approach is helpful because it enables a more holistic understanding of communication and provides clear support for different aspects of English. In grammar, modes such as on-screen writing and gesture can “make a structure visible” (for example, showing with the hand how a part of a sentence moves or changes function); in vocabulary, images, objects, iconic gestures, and visual context facilitate inference and memory; in pronunciation, audio and prosody (rhythm, stress, intonation) become more trainable when combined with guided repetition, visual support, and bodily awareness; in interaction, gaze, posture, and turn-taking help build shared attention, alignment, and understanding; and in interculturality, working with songs, videos, memes, or narratives allows for discussion of meanings, identities, and values from a critical and contextualized perspective. In terms of affordances, gesture helps to point, emphasize, represent relationships, and guide attention; images provide immediate context, allow comparison and categorization, and activate quick interpretations; audio contributes key information about pronunciation, emotion, and style, and supports memory through rhythm and repetition; and space (whether physical or digital) organizes participation, proximity/distance, visual focus, and pathways of attention, directly influencing how students understand and respond during the lesson.
+            </p>
+          </div>
+        </div>
       </ContentSection>
     </div>
   );
